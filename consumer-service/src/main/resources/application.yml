@@ -1,0 +1,28 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: consumer-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kafka_db
+    username: user
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      #packages-to-scan: org.example.common.model
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: localhost:9094
+    consumer:
+      group-id: "order-group"
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
