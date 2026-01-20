@@ -1,0 +1,11 @@
+### Отправка заказа в Kafka
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "userId" : 2,
+  "amount": 65.00,
+  "product": "Сок манговый"
+}
+
+###
